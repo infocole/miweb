@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Academia Dev — Cursos interactivos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--text:#172033;--muted:#667085;--line:#e5e7eb;--accent:#2563eb;--accent2:#dbeafe;--ok:#16a34a;--danger:#dc2626;--code:#111827}
+*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;padding-bottom:74px}.top{position:sticky;top:0;z-index:20;background:#111827;color:white;padding:14px 16px;box-shadow:0 2px 12px #0002}
+.toprow{display:flex;align-items:center;gap:10px;max-width:900px;margin:auto}.brand{font-weight:800;font-size:18px;flex:1}.iconbtn{background:#ffffff18;color:white;border:1px solid #ffffff20;border-radius:10px;padding:8px 11px}
+main{max-width:900px;margin:auto;padding:18px 14px}.hero{background:linear-gradient(135deg,#1d4ed8,#4338ca);color:white;border-radius:20px;padding:22px;margin-bottom:18px}
+.hero h1{margin:0 0 7px;font-size:27px}.hero p{margin:0;color:#dbeafe;line-height:1.5}.search{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--card);outline:none;margin:4px 0 18px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.section-title h2{font-size:17px;margin:0}.small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.course{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:175px;display:flex;flex-direction:column}.course .emoji{font-size:29px}.course h3{margin:7px 0 4px;font-size:17px}.course p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}.bar{height:7px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:12px 0 7px}.bar span{display:block;height:100%;background:var(--accent);border-radius:99px}.course .open{margin-top:auto;border:0;background:var(--accent);color:white;border-radius:10px;padding:10px;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}.back{border:0;background:transparent;padding:5px 0;color:var(--accent);font-weight:700;margin-bottom:12px}
+.badge{display:inline-block;background:var(--accent2);color:#1d4ed8;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700}.lesson-list{display:flex;flex-direction:column;gap:8px}.lesson{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px}.lesson .num{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#eef2f7;color:#475467;font-weight:800;flex:none}.lesson.done .num{background:#dcfce7;color:var(--ok)}.lesson strong{display:block;font-size:14px}.lesson small{color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;margin:10px 0}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px}.tab.active{background:var(--accent);color:white;border-color:var(--accent)}
+h2,h3{margin-top:0}.theory{line-height:1.65}.theory code{background:#eef2ff;padding:2px 5px;border-radius:5px}.code{background:var(--code);color:#e5e7eb;border-radius:13px;padding:15px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.55;white-space:pre}
+textarea.editor{width:100%;min-height:190px;background:#0b1220;color:#e5e7eb;border:0;border-radius:13px;padding:14px;font-family:ui-monospace,monospace;font-size:13px;resize:vertical;outline:none}
+.run{border:0;background:var(--ok);color:white;border-radius:10px;padding:11px 15px;font-weight:800;margin-top:9px}.reset{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 13px;margin-top:9px}.preview{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-top:12px;background:white}.preview iframe{width:100%;height:220px;border:0}
+.navbottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center}.navbottom button{flex:1;max-width:220px;border:0;background:white;padding:9px 4px 10px;color:#667085}.navbottom b{display:block;color:#172033;font-size:12px}
+.notice{padding:12px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;font-size:13px;line-height:1.45}
+.quiz label{display:block;border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0}.quiz input{margin-right:8px}.feedback{margin-top:10px;font-weight:700}
+.hide{display:none!important}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:24px}.panel{padding:15px}main{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="toprow">
+<button class="iconbtn" id="backBtn" onclick="goBack()">←</button>
+<div class="brand">🎓 Academia Dev</div>
+<button class="iconbtn" onclick="showHome()">⌂</button>
+</div></header>
+<main id="main"></main>
+<nav class="navbottom">
+<button onclick="showHome()">🏠<b>Inicio</b></button>
+<button onclick="showCourses()">📚<b>Cursos</b></button>
+<button onclick="showProgress()">📈<b>Progreso</b></button>
+</nav>
+</div>
+<script>
+const courses=[
+{id:"excel",icon:"📊",name:"Excel",desc:"Domina Excel desde cero: fórmulas, funciones, tablas, gráficos y análisis de datos.",levels:4,lessons:[
+["Introducción a Excel","Interfaz, libros, hojas, celdas, filas, columnas y navegación.","excel"],
+["Datos y formato","Tipos de datos, formatos, copiar, pegar y referencias básicas.","excel"],
+["Fórmulas básicas","Operadores, suma, resta, multiplicación, división y prioridades.","excel"],
+["Funciones esenciales","SUMA, PROMEDIO, MAX, MIN, CONTAR y CONTARA.","excel"],
+["Referencias de celdas","Referencias relativas, absolutas y mixtas.","excel"],
+["Funciones lógicas","SI, Y, O, SI.ERROR y decisiones con datos.","excel"],
+["Funciones de texto","CONCAT, IZQUIERDA, DERECHA, EXTRAE, LARGO y búsqueda de texto.","excel"],
+["Fechas y horas","HOY, AHORA, FECHA, DÍA, MES, AÑO y cálculos de fechas.","excel"],
+["Tablas y filtros","Convertir rangos en tablas, ordenar y filtrar información.","excel"],
+["Formato condicional","Resaltar valores, reglas y visualización de datos.","excel"],
+["Gráficos","Crear, configurar e interpretar gráficos.","excel"],
+["BUSCARX y búsquedas","BUSCARX, BUSCARV, BUSCARH y alternativas modernas.","excel"],
+["Tablas dinámicas","Resumir, agrupar y analizar grandes cantidades de datos.","excel"],
+["Funciones avanzadas","SUMAR.SI.CONJUNTO, CONTAR.SI.CONJUNTO y funciones de análisis.","excel"],
+["Validación de datos","Listas desplegables, restricciones y control de entradas.","excel"],
+["Limpieza de datos","Duplicados, espacios, errores y preparación de información.","excel"],
+["Análisis de datos","Indicadores, escenarios y toma de decisiones.","excel"],
+["Automatización","Introducción a macros, conceptos de VBA y automatización.","excel"],
+["Proyecto Excel","Construye un sistema de ventas y dashboard.","excel"]
+]},
+{id:"html",icon:"🌐",name:"HTML5",desc:"Estructura y semántica de páginas web.",levels:3,lessons:[
+["¿Cómo funciona la web?","Internet, navegador, servidor, URL y HTML.","html"],
+["Tu primer documento HTML","DOCTYPE, html, head, body y metadatos.","html"],
+["Texto y títulos","h1-h6, p, strong, em, listas y comentarios.","html"],
+["Enlaces e imágenes","a, img, rutas, atributos y texto alternativo.","html"],
+["Estructura semántica","header, nav, main, section, article, footer.","html"],
+["Tablas","Filas, columnas, encabezados y buenas prácticas.","html"],
+["Formularios","input, label, select, textarea, button y validación.","html"],
+["Multimedia","audio, video, iframe y contenido embebido.","html"],
+["Accesibilidad","Semántica, labels, alt y navegación con teclado.","html"],
+["Proyecto HTML","Construye la estructura de un sitio personal.","html"]
+]},
+{id:"css",icon:"🎨",name:"CSS3",desc:"Diseño visual, responsive y animaciones.",levels:3,lessons:[
+["¿Qué es CSS?","Selectores, propiedades, valores y formas de incluir CSS.","css"],
+["Colores y tipografía","Fuentes, tamaños, pesos, colores y unidades.","css"],
+["Box Model","Margin, padding, border, width y height.","css"],
+["Selectores avanzados","Clases, IDs, atributos, pseudoclases y especificidad.","css"],
+["Flexbox","Contenedores, ejes, alineación y distribución.","css"],
+["CSS Grid","Filas, columnas, áreas y layouts.","css"],
+["Responsive Design","Media queries y diseño mobile-first.","css"],
+["Posicionamiento","static, relative, absolute, fixed y sticky.","css"],
+["Transiciones y animaciones","transition, transform y @keyframes.","css"],
+["Proyecto CSS","Diseña una landing page responsive.","css"]
+]},
+{id:"js",icon:"⚡",name:"JavaScript",desc:"Programación para páginas web interactivas.",levels:4,lessons:[
+["Fundamentos","Variables, tipos de datos, operadores y consola.","js"],
+["Condicionales","if, else, switch y operadores lógicos.","js"],
+["Bucles","for, while, do while y control de iteraciones.","js"],
+["Funciones","Parámetros, retorno, scope y funciones flecha.","js"],
+["Arrays","Métodos, recorrido, búsqueda y transformación.","js"],
+["Objetos","Propiedades, métodos, destructuring y JSON.","js"],
+["DOM","Seleccionar, crear y modificar elementos.","js"],
+["Eventos","click, input, submit y manejo de eventos.","js"],
+["Asincronía y APIs","Promises, async/await y fetch.","js"],
+["Proyecto JavaScript","Aplicación interactiva con almacenamiento local.","js"]
+]},
+{id:"python",icon:"🐍",name:"Python",desc:"Programación general desde fundamentos hasta POO.",levels:4,lessons:[
+["Primeros pasos","Sintaxis, variables, tipos y entrada/salida.","python"],
+["Condiciones y bucles","Control de flujo y patrones básicos.","python"],
+["Funciones","Diseño de funciones y reutilización.","python"],
+["Listas y diccionarios","Estructuras de datos y comprensión.","python"],
+["Archivos y excepciones","Lectura, escritura y manejo de errores.","python"],
+["Módulos y paquetes","Importaciones y organización del código.","python"],
+["Programación orientada a objetos","Clases, herencia y composición.","python"],
+["APIs y JSON","Consumo de servicios y datos estructurados.","python"],
+["Buenas prácticas","PEP 8, pruebas y depuración.","python"],
+["Proyecto Python","Aplicación de consola con persistencia.","python"]
+]},
+{id:"csharp",icon:"🟣",name:"C#",desc:"Programación, POO y fundamentos de .NET.",levels:4,lessons:[
+["Introducción a C#","Sintaxis, tipos, variables y consola.","csharp"],
+["Control de flujo","Condiciones, switch y bucles.","csharp"],
+["Métodos y clases","Métodos, propiedades y encapsulación.","csharp"],
+["POO","Herencia, interfaces y polimorfismo.","csharp"],
+["Colecciones","List, Dictionary y estructuras.","csharp"],
+["LINQ","Consultas y transformación de colecciones.","csharp"],
+["Excepciones y archivos","Errores, streams y persistencia.","csharp"],
+["Async/Await","Programación asíncrona.","csharp"],
+["Introducción a .NET","Proyecto, dependencias y arquitectura básica.","csharp"],
+["Proyecto C#","Aplicación de gestión con POO.","csharp"]
+]},
+{id:"sql",icon:"🗄️",name:"SQL",desc:"Lenguaje para consultar y manipular bases de datos.",levels:3,lessons:[
+["Bases de datos","Tablas, registros, claves y relaciones.","sql"],
+["SELECT","Filtrado, ordenamiento y expresiones.","sql"],
+["INSERT, UPDATE, DELETE","Manipulación segura de datos.","sql"],
+["Agregaciones","COUNT, SUM, AVG, GROUP BY y HAVING.","sql"],
+["JOIN","INNER, LEFT y relaciones entre tablas.","sql"],
+["Subconsultas","Consultas dentro de consultas.","sql"],
+["Índices y rendimiento","Cuándo y por qué indexar.","sql"],
+["Transacciones","COMMIT, ROLLBACK y consistencia.","sql"],
+["Vistas y diseño","Normalización y vistas.","sql"],
+["Proyecto SQL","Diseña una base de datos de una tienda.","sql"]
+]},
+{id:"mysql",icon:"🐬",name:"MySQL",desc:"Administración y uso práctico de MySQL.",levels:3,lessons:[
+["Introducción a MySQL","Servidor, cliente y bases de datos.","mysql"],
+["Crear bases y tablas","DDL, tipos y restricciones.","mysql"],
+["Claves y relaciones","PRIMARY KEY, FOREIGN KEY y cardinalidad.","mysql"],
+["Consultas prácticas","SELECT y filtros en MySQL.","mysql"],
+["JOIN y agregaciones","Consultas relacionadas.","mysql"],
+["Índices","Creación y uso de índices.","mysql"],
+["Vistas","Crear y consultar vistas.","mysql"],
+["Procedimientos","Procedimientos almacenados y parámetros.","mysql"],
+["Seguridad básica","Usuarios, permisos y buenas prácticas.","mysql"],
+["Proyecto MySQL","Base de datos completa para una aplicación.","mysql"]
+]},
+{id:"network",icon:"🌐",name:"Redes",desc:"Fundamentos de redes, protocolos y seguridad.",levels:4,lessons:[
+["Conceptos de red","LAN, WAN, cliente, servidor y paquetes.","network"],
+["Modelo OSI","Las siete capas y su función.","network"],
+["TCP/IP","IP, TCP, UDP y encapsulación.","network"],
+["IPv4","Direcciones, máscaras y gateways.","network"],
+["Subnetting","Subredes y cálculo de hosts.","network"],
+["DNS y DHCP","Resolución de nombres y asignación IP.","network"],
+["HTTP/HTTPS","Web, puertos, TLS y peticiones.","network"],
+["Routing y NAT","Enrutamiento y traducción de direcciones.","network"],
+["Seguridad de red","Principios, firewall y amenazas comunes.","network"],
+["Proyecto de red","Diseña una red para una pequeña empresa.","network"]
+]},
+{id:"php",icon:"🐘",name:"PHP",desc:"Backend web y aplicaciones conectadas a bases de datos.",levels:4,lessons:[
+["Fundamentos de PHP","Sintaxis, variables y tipos.","php"],
+["Condicionales y funciones","Control de flujo y funciones.","php"],
+["Arrays y formularios","Datos enviados por el usuario.","php"],
+["Sesiones y cookies","Estado y autenticación básica.","php"],
+["POO en PHP","Clases, propiedades e interfaces.","php"],
+["MySQL con PHP","Conexión y consultas preparadas.","php"],
+["CRUD","Crear, leer, actualizar y eliminar.","php"],
+["APIs","JSON y endpoints.","php"],
+["Seguridad web","Validación, sesiones y SQL injection.","php"],
+["Proyecto PHP","Sistema CRUD con usuarios y MySQL.","php"]
+]},
+{id:"full",icon:"🚀",name:"Full-Stack",desc:"Integra frontend, backend, APIs y base de datos.",levels:4,lessons:[
+["Arquitectura web","Frontend, backend, servidor y BD.","full"],
+["HTML + CSS","Construye la interfaz.","full"],
+["JavaScript","Interactividad y validación.","full"],
+["PHP backend","Rutas, lógica y respuestas.","full"],
+["MySQL","Modelo de datos y consultas.","full"],
+["Autenticación","Registro, login y sesiones.","full"],
+["APIs","Comunicación frontend-backend.","full"],
+["Seguridad","Validación, permisos y buenas prácticas.","full"],
+["Despliegue","Conceptos de hosting, dominio y configuración.","full"],
+["Proyecto final","Construye una aplicación Full-Stack.","full"]
+]}
+];
+
+let state=JSON.parse(localStorage.getItem("academiaDev")||"{}");
+let currentCourse=null,currentLesson=null,history=[];
+
+function save(){localStorage.setItem("academiaDev",JSON.stringify(state))}
+function key(c,i){return c.id+"_"+i}
+function done(c,i){return !!state[key(c,i)]}
+function pct(c){return Math.round(c.lessons.reduce((a,_,i)=>a+done(c,i),0)/c.lessons.length*100)}
+function nav(fn){history.push(location.hash);fn()}
+function showHome(){
+ currentCourse=null;currentLesson=null;
+ document.getElementById("main").innerHTML=`<section class="hero"><h1>🎓 Academia Dev</h1><p>Aprende desarrollo web y programación desde cero hasta avanzado. Diseñada para estudiar cómodamente desde el móvil.</p></section>
+ <input class="search" id="search" placeholder="🔎 Buscar curso..." oninput="filterCourses(this.value)">
+ <div class="section-title"><h2>📚 Cursos</h2><span class="small">10 rutas</span></div><div class="grid" id="courses"></div>`;
+ renderCourses(courses); document.getElementById("backBtn").style.visibility="hidden";
+}
+function showCourses(){showHome();document.getElementById("search").focus()}
+function renderCourses(list){
+ document.getElementById("courses").innerHTML=list.map(c=>`<article class="course"><div class="emoji">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><div class="bar"><span style="width:${pct(c)}%"></span></div><small class="small">${pct(c)}% completado</small><button class="open" onclick="openCourse('${c.id}')">${pct(c)>0&&pct(c)<100?"Continuar":"Abrir curso"}</button></article>`).join("");
+}
+function filterCourses(q){renderCourses(courses.filter(c=>(c.name+" "+c.desc).toLowerCase().includes(q.toLowerCase())))}
+function openCourse(id){
+ currentCourse=courses.find(c=>c.id===id); currentLesson=null;
+ document.getElementById("backBtn").style.visibility="visible";
+ document.getElementById("main").innerHTML=`<button class="back" onclick="showHome()">← Todos los cursos</button>
+ <section class="panel"><span class="badge">${currentCourse.lessons.length} clases</span><h2 style="margin-top:9px">${currentCourse.icon} ${currentCourse.name}</h2><p class="small">${currentCourse.desc}</p><div class="bar"><span style="width:${pct(currentCourse)}%"></span></div><b>${pct(currentCourse)}% completado</b></section>
+ <section class="panel"><div class="section-title"><h3>📖 Clases</h3><span class="small">Nivel progresivo</span></div><div class="lesson-list">${currentCourse.lessons.map((l,i)=>`<button class="lesson ${done(currentCourse,i)?"done":""}" onclick="openLesson(${i})"><span class="num">${done(currentCourse,i)?"✓":i+1}</span><span><strong>${l[0]}</strong><small>${l[1]}</small></span></button>`).join("")}</div></section>`;
+}
+
+const expandedContent={
+html:[
+{theory:"HTML significa HyperText Markup Language y describe la estructura y el significado de una página. No es un lenguaje de programación: organiza contenido para que el navegador pueda interpretarlo. Una página HTML puede contener texto, imágenes, enlaces, formularios, tablas y contenido multimedia.",why:"Piensa en HTML como el esqueleto de una casa: define qué existe y qué función tiene cada parte. CSS será la apariencia y JavaScript añadirá comportamiento.",steps:["Crea un archivo con extensión .html.","Escribe <!DOCTYPE html> para indicar HTML moderno.","Coloca el contenido dentro de <html>.","Usa <head> para metadatos y <body> para el contenido visible."],common:["Confundir HTML con CSS o JavaScript.","Olvidar el atributo lang.","Poner contenido visible importante dentro de head."],summary:"HTML estructura el contenido; el navegador lee esa estructura y la convierte en una página."},
+{theory:"Un documento HTML moderno comienza con DOCTYPE y normalmente contiene html, head y body. En head colocamos información para el navegador, como charset, viewport y title. En body colocamos lo que el usuario ve.",why:"Una estructura consistente evita problemas y facilita que otras personas entiendan tu código.",steps:["<!DOCTYPE html> activa el modo estándar.","<html lang='es'> declara el idioma.","<head> contiene metadatos.","<body> contiene el contenido visible."],common:["No cerrar correctamente elementos que requieren cierre.","Usar caracteres extraños por no declarar UTF-8.","No incluir viewport cuando se diseña para móvil."],summary:"La estructura base es la plantilla que reutilizarás en prácticamente todos tus documentos HTML."},
+{theory:"Los encabezados h1-h6 representan niveles de importancia y los párrafos se escriben con p. strong comunica importancia y em indica énfasis. Las listas pueden ser ordenadas (ol) o no ordenadas (ul). Los comentarios sirven para documentar el código y no se muestran al usuario.",why:"La jerarquía correcta mejora lectura, accesibilidad y organización.",steps:["Usa un h1 principal por página cuando tenga sentido.","Usa h2 para secciones y h3 para subsecciones.","Agrupa elementos relacionados en listas.","No uses encabezados solo para conseguir texto grande: eso corresponde a CSS."],common:["Saltar de h1 a h4 sin una razón estructural.","Usar muchos br para crear espacios.","Usar negrita en lugar de strong cuando realmente existe importancia semántica."],summary:"HTML semántico describe el significado del contenido, no solo su apariencia."},
+{theory:"Los enlaces se crean con a y su destino se indica mediante href. Las imágenes usan img y necesitan src y un texto alternativo alt. Las rutas pueden ser relativas o absolutas. En proyectos reales, entender rutas es fundamental para que CSS, imágenes y otras páginas funcionen.",why:"Los enlaces conectan páginas y las imágenes aportan información o contexto.",steps:["Usa href para el destino.","Usa src para la imagen.","Escribe alt útil cuando la imagen aporta información.","Organiza carpetas para mantener rutas claras."],common:["Rutas rotas por usar mal ../.","Dejar alt vacío en imágenes informativas.","Usar texto como 'haz clic aquí' sin contexto."],summary:"a conecta recursos; img incorpora imágenes; las rutas indican dónde encontrarlos."},
+{theory:"La semántica permite indicar qué papel cumple cada zona de una página. header, nav, main, section, article y footer ayudan al navegador, lectores de pantalla y desarrolladores a comprender la estructura.",why:"Una estructura semántica suele ser más mantenible y accesible que un documento lleno de div sin significado.",steps:["Identifica el contenido principal.","Agrupa navegación en nav.","Usa section para secciones temáticas.","Usa article para contenido independiente cuando corresponda.","Deja información final o legal en footer."],common:["Usar div para absolutamente todo.","Crear varias zonas main sin necesidad.","Confundir section con un simple contenedor visual."],summary:"La semántica convierte una página en una estructura con significado."}
+],
+css:[
+{theory:"CSS significa Cascading Style Sheets. Se utiliza para controlar la presentación de documentos HTML. Una regla CSS normalmente tiene un selector y un bloque de declaraciones. Cada declaración combina una propiedad y un valor.",why:"Separar contenido y presentación permite cambiar el diseño sin reconstruir la estructura HTML.",steps:["Selecciona el elemento.","Elige una propiedad.","Asigna un valor válido.","Comprueba el resultado y ajusta la regla."],common:["Olvidar el punto y coma en declaraciones complejas.","Confundir propiedad con valor.","Aplicar estilos globales demasiado amplios."],summary:"CSS selecciona elementos y define cómo deben verse."},
+{theory:"Colores, fuentes, tamaños y unidades forman la base visual de una interfaz. px es una unidad fija común; rem y em permiten diseños más flexibles; porcentajes y vw/vh ayudan a trabajar con tamaños relativos.",why:"Elegir unidades adecuadas facilita interfaces legibles y adaptables.",steps:["Define una tipografía base.","Establece tamaños coherentes.","Usa una escala visual.","Prueba el resultado en pantallas pequeñas y grandes."],common:["Usar demasiadas fuentes.","Definir todo en px sin considerar adaptación.","Crear tamaños difíciles de leer en móvil."],summary:"Una buena tipografía y una escala coherente hacen que una interfaz sea más fácil de usar."},
+{theory:"El Box Model explica que un elemento tiene contenido, padding, border y margin. box-sizing:border-box hace que width y height incluyan padding y border, lo que suele simplificar layouts.",why:"Muchos problemas de CSS aparentemente misteriosos se deben al cálculo del tamaño de las cajas.",steps:["Identifica el contenido.","Añade padding para espacio interno.","Usa border cuando necesites un límite.","Usa margin para separar elementos."],common:["Confundir padding con margin.","Olvidar que el modelo de caja afecta al tamaño final.","Usar márgenes negativos sin entender su efecto."],summary:"Cada elemento se comporta como una caja compuesta por contenido y espacios alrededor."},
+{theory:"Flexbox organiza elementos principalmente en una dimensión: fila o columna. justify-content trabaja con el eje principal y align-items con el eje cruzado. gap permite separar elementos sin depender de márgenes.",why:"Flexbox es una de las herramientas más importantes para crear interfaces modernas.",steps:["Define display:flex.","Decide flex-direction.","Alinea con justify-content y align-items.","Usa gap para separación."],common:["No saber cuál es el eje principal.","Intentar resolver layouts bidimensionales complejos solo con Flexbox.","Olvidar flex-wrap cuando el contenido puede desbordarse."],summary:"Flexbox es ideal para alinear y distribuir elementos en filas o columnas."},
+{theory:"CSS Grid trabaja en dos dimensiones: filas y columnas. Puedes definir columnas con grid-template-columns y controlar separación con gap. Grid es especialmente útil para páginas y tarjetas.",why:"Grid permite construir layouts completos de manera explícita y flexible.",steps:["Activa display:grid.","Define columnas.","Define gap.","Usa minmax y unidades flexibles para diseños adaptables."],common:["Crear demasiadas columnas fijas.","No considerar el ancho de la pantalla.","Usar Grid cuando Flexbox resolvería un alineamiento simple."],summary:"Grid es una herramienta potente para estructuras bidimensionales."},
+{theory:"Responsive Design busca que una interfaz funcione bien en diferentes tamaños. Mobile-first significa comenzar con el diseño pequeño y añadir mejoras para pantallas mayores mediante media queries.",why:"Tus usuarios pueden utilizar teléfonos, tablets, laptops y monitores.",steps:["Diseña primero para móvil.","Evita anchos rígidos innecesarios.","Añade media queries cuando el layout lo necesite.","Prueba diferentes anchos."],common:["Diseñar solo para un teléfono concreto.","Usar demasiadas media queries.","Ocultar contenido importante en móvil."],summary:"Responsive no significa encoger la página: significa adaptar la experiencia."}
+],
+js:[
+{theory:"JavaScript añade comportamiento a las páginas. Una variable permite guardar un valor para utilizarlo posteriormente. const se usa cuando la referencia no necesita reasignarse y let cuando sí. JavaScript tiene tipos como string, number, boolean, null y undefined.",why:"Las variables son la base para que un programa recuerde información y tome decisiones.",steps:["Declara una variable.","Guarda un valor.","Usa operadores para trabajar con él.","Comprueba el resultado en la consola."],common:["Usar var sin conocer sus diferencias.","Confundir = con == o ===.","No comprobar qué tipo de dato tienes."],summary:"Las variables almacenan datos que el programa puede procesar."},
+{theory:"Las condiciones permiten que el programa tome diferentes caminos. if ejecuta un bloque cuando una expresión es verdadera. else cubre el caso contrario y switch es útil cuando comparas una expresión con varias opciones.",why:"Casi toda aplicación necesita tomar decisiones basadas en datos o acciones del usuario.",steps:["Formula la condición.","Decide qué ocurre si es verdadera.","Decide qué ocurre si es falsa.","Prueba casos límite."],common:["Condiciones imposibles.","Comparar tipos sin entender coerción.","Olvidar llaves en código complejo."],summary:"Las condiciones convierten datos en decisiones."},
+{theory:"Los bucles repiten una operación. for es útil cuando controlas una secuencia o cantidad; while repite mientras una condición sea verdadera. Es importante garantizar que un while pueda terminar.",why:"Los bucles evitan escribir manualmente el mismo código muchas veces.",steps:["Define qué debe repetirse.","Determina cuándo termina.","Actualiza el estado de la repetición.","Prueba con cero, uno y varios elementos."],common:["Bucles infinitos.","Errores de índice.","Modificar una colección mientras la recorres sin entender el efecto."],summary:"Un bucle automatiza tareas repetitivas."},
+{theory:"Una función encapsula una tarea reutilizable. Puede recibir parámetros y devolver un resultado con return. Las funciones flecha ofrecen una sintaxis compacta y son frecuentes en JavaScript moderno.",why:"Dividir un programa en funciones facilita leerlo, probarlo y mantenerlo.",steps:["Define una responsabilidad clara.","Elige parámetros.","Devuelve un resultado cuando corresponda.","Evita funciones gigantes."],common:["Funciones que hacen demasiadas cosas.","Variables globales innecesarias.","Olvidar return cuando esperas un resultado."],summary:"Las funciones permiten construir programas a partir de piezas pequeñas y reutilizables."},
+{theory:"El DOM representa el documento HTML como una estructura de objetos. JavaScript puede buscar elementos, modificar texto, clases y atributos, crear nodos y reaccionar a eventos.",why:"El DOM es el puente entre JavaScript y la interfaz que ve el usuario.",steps:["Selecciona un elemento.","Lee o modifica su contenido.","Cambia clases o atributos.","Observa el resultado en el navegador."],common:["Manipular elementos antes de que existan.","Usar innerHTML sin considerar seguridad.","Crear demasiados cambios innecesarios."],summary:"Con el DOM puedes convertir una página estática en una interfaz dinámica."}
+],
+python:[
+{theory:"Python es un lenguaje de propósito general conocido por su sintaxis legible. Los programas se ejecutan siguiendo instrucciones y la indentación forma parte de la estructura del código.",why:"La sintaxis clara permite concentrarte en resolver problemas.",steps:["Instala Python o usa un entorno compatible.","Crea un archivo .py.","Escribe instrucciones sencillas.","Ejecuta y observa la salida."],common:["Mezclar espacios e indentación.","No leer los mensajes de error.","Intentar aprender sintaxis sin resolver ejercicios."],summary:"Python permite expresar soluciones de programación con una sintaxis relativamente sencilla."},
+{theory:"if, elif y else permiten controlar decisiones. for y while permiten repetir. La combinación de ambos conceptos permite construir algoritmos básicos.",why:"Comprender control de flujo es esencial antes de entrar en programación avanzada.",steps:["Identifica la condición.","Escribe el caso principal.","Añade alternativas si son necesarias.","Prueba casos diferentes."],common:["Indentación incorrecta.","Condiciones demasiado complejas.","Bucles sin condición de salida."],summary:"El control de flujo determina qué instrucciones se ejecutan y cuántas veces."},
+{theory:"Una función en Python se define con def. Puede recibir argumentos y devolver resultados. Las funciones ayudan a evitar duplicación y permiten dividir un problema grande en partes pequeñas.",why:"El diseño de funciones es una habilidad central para escribir código mantenible.",steps:["Ponle un nombre descriptivo.","Define parámetros mínimos necesarios.","Haz una tarea clara.","Usa return cuando debas entregar un resultado."],common:["Funciones enormes.","Nombres poco descriptivos.","Depender de variables globales."],summary:"Las funciones permiten reutilizar lógica de forma organizada."},
+{theory:"Listas almacenan secuencias ordenadas y los diccionarios relacionan claves con valores. Aprender a recorrer, buscar, modificar y transformar estas estructuras es fundamental en Python.",why:"La mayoría de programas trabajan constantemente con colecciones de datos.",steps:["Crea una colección.","Accede a sus elementos.","Recórrela con for.","Filtra o transforma la información."],common:["Índices fuera de rango.","Usar una lista cuando necesitas una relación clave-valor.","Modificar datos sin comprender si estás copiando o referenciando."],summary:"Las estructuras de datos permiten organizar información para procesarla."},
+{theory:"La programación orientada a objetos permite modelar entidades mediante clases y objetos. Una clase define estructura y comportamiento; un objeto es una instancia de esa clase.",why:"POO resulta útil cuando una aplicación crece y necesitas organizar responsabilidades.",steps:["Identifica una entidad.","Define sus datos.","Define comportamientos.","Relaciona objetos cuando sea necesario."],common:["Crear clases para todo sin necesidad.","Herencia excesiva.","Clases con demasiadas responsabilidades."],summary:"POO es una herramienta de organización, no un requisito para cada problema."}
+],
+sql:[
+{theory:"SQL es un lenguaje para trabajar con datos almacenados en bases relacionales. Las tablas organizan registros en filas y atributos en columnas. SELECT permite consultar información.",why:"Las aplicaciones suelen necesitar almacenar y recuperar datos de forma estructurada.",steps:["Identifica la tabla.","Selecciona las columnas.","Filtra con WHERE.","Ordena con ORDER BY cuando sea necesario."],common:["Usar SELECT * sin motivo en producción.","Olvidar WHERE en UPDATE o DELETE.","No entender qué filas devuelve una consulta."],summary:"SQL permite pedir a la base exactamente los datos que necesitas."},
+{theory:"INSERT agrega filas, UPDATE modifica filas y DELETE elimina filas. Estas operaciones deben utilizar filtros cuidadosos y, en aplicaciones reales, parámetros seguros.",why:"Manipular datos incorrectamente puede provocar pérdida o corrupción de información.",steps:["Identifica las filas objetivo.","Prueba primero con SELECT.","Ejecuta la operación.","Verifica el resultado."],common:["UPDATE sin WHERE.","DELETE sin WHERE.","Construir consultas concatenando entrada de usuarios."],summary:"Las operaciones de escritura requieren especial cuidado porque cambian los datos."},
+{theory:"Los JOIN combinan información relacionada entre tablas. INNER JOIN devuelve coincidencias; LEFT JOIN conserva todas las filas de la tabla izquierda aunque no exista coincidencia.",why:"Los datos normalizados suelen vivir en varias tablas y necesitas combinarlos al consultarlos.",steps:["Identifica la relación.","Especifica las tablas.","Indica la condición ON.","Comprueba si necesitas INNER o LEFT JOIN."],common:["Unir columnas incorrectas.","Crear resultados duplicados sin entender la relación.","Confundir LEFT JOIN con INNER JOIN."],summary:"JOIN permite consultar datos relacionados sin duplicarlos en una sola tabla."},
+{theory:"GROUP BY agrupa filas y las funciones de agregación calculan valores como COUNT, SUM y AVG. HAVING filtra grupos después de la agregación.",why:"Es la base de muchos informes y métricas de negocio.",steps:["Decide qué quieres medir.","Agrupa por la dimensión adecuada.","Aplica la función de agregación.","Filtra grupos si hace falta."],common:["Usar WHERE para filtrar agregados.","Seleccionar columnas incompatibles con GROUP BY.","No distinguir filas de grupos."],summary:"Las agregaciones convierten muchos registros en indicadores útiles."},
+{theory:"Una transacción agrupa operaciones que deben mantenerse coherentes. COMMIT confirma cambios y ROLLBACK permite deshacerlos antes de confirmar.",why:"Las aplicaciones financieras y muchos sistemas críticos necesitan evitar estados parciales.",steps:["Inicia la transacción.","Realiza las operaciones.","Comprueba que todo sea válido.","Confirma o revierte."],common:["Mantener transacciones abiertas demasiado tiempo.","No manejar errores.","Pensar que todas las operaciones son automáticamente transaccionales en cualquier motor."],summary:"Las transacciones ayudan a mantener la consistencia de los datos."}
+],
+mysql:[
+{theory:"MySQL es un sistema gestor de bases de datos relacionales. Trabajarás con un servidor, bases de datos, tablas, usuarios y consultas SQL.",why:"Aprender el motor junto con SQL te permite pasar de la teoría a aplicaciones reales.",steps:["Crea o selecciona una base.","Define tablas.","Inserta datos de prueba.","Consulta y verifica."],common:["Confundir SQL con MySQL.","No definir claves.","No hacer copias de seguridad cuando corresponde."],summary:"MySQL es el entorno donde puedes almacenar y consultar tus bases relacionales."},
+{theory:"Una tabla necesita columnas con tipos apropiados y restricciones. PRIMARY KEY identifica filas y FOREIGN KEY conecta tablas.",why:"Un buen diseño evita datos ambiguos y facilita consultas fiables.",steps:["Identifica entidades.","Define atributos.","Elige tipos de datos.","Añade claves y restricciones."],common:["Guardar números como texto sin razón.","No definir claves.","Usar nombres inconsistentes."],summary:"Diseñar bien las tablas es más importante que escribir consultas complejas después."},
+{theory:"Los índices ayudan al motor a encontrar datos más rápidamente en ciertas consultas, pero ocupan espacio y pueden hacer más costosas algunas escrituras.",why:"Optimizar no significa indexar todas las columnas: significa indexar según cómo se consulta.",steps:["Identifica consultas frecuentes.","Mira columnas usadas en filtros y relaciones.","Crea índices apropiados.","Mide antes y después."],common:["Crear índices indiscriminadamente.","Ignorar cardinalidad.","Optimizar sin medir."],summary:"Un índice es una herramienta de rendimiento que debe justificarse por el patrón de consultas."},
+{theory:"Los usuarios de MySQL pueden tener permisos diferentes. Separar cuentas y otorgar solo los privilegios necesarios reduce riesgos.",why:"La seguridad de la base forma parte de la seguridad de toda la aplicación.",steps:["Crea cuentas específicas.","Usa contraseñas fuertes.","Otorga solo permisos necesarios.","Revisa privilegios periódicamente."],common:["Usar root para la aplicación.","Dar todos los privilegios.","Compartir credenciales."],summary:"Principio de mínimo privilegio: cada cuenta debe tener solo lo que necesita."}
+],
+network:[
+{theory:"Una red conecta dispositivos para intercambiar información. LAN suele referirse a una red local y WAN a una red de área amplia. Un paquete contiene información que permite transportar datos entre dispositivos.",why:"Antes de configurar redes necesitas entender qué dispositivos y conceptos intervienen.",steps:["Identifica origen y destino.","Determina cómo se conectan.","Identifica el protocolo.","Sigue el recorrido de los datos."],common:["Confundir Internet con una LAN.","Pensar que un switch y un router hacen exactamente lo mismo.","Ignorar direcciones y puertos."],summary:"Las redes son sistemas de dispositivos y protocolos que permiten comunicación."},
+{theory:"El modelo OSI divide la comunicación en siete capas: física, enlace, red, transporte, sesión, presentación y aplicación. TCP/IP utiliza una agrupación diferente y más práctica.",why:"Los modelos ayudan a localizar problemas y entender qué protocolo trabaja en cada nivel.",steps:["Aprende la función de cada capa.","Relaciona ejemplos de protocolos.","Usa las capas para diagnosticar problemas.","No memorices sin comprender."],common:["Pensar que todo protocolo encaja perfectamente en una sola capa.","Memorizar nombres sin entender funciones."],summary:"OSI es un modelo conceptual para razonar sobre comunicaciones de red."},
+{theory:"IPv4 usa direcciones de 32 bits. Una máscara divide una dirección en parte de red y parte de host. El gateway permite llegar a otras redes.",why:"Comprender IP es fundamental para configurar y diagnosticar redes.",steps:["Identifica la dirección.","Identifica la máscara.","Calcula la red.","Determina broadcast y hosts cuando corresponda."],common:["Confundir máscara con gateway.","Calcular mal el número de hosts.","No distinguir dirección privada de pública."],summary:"IP y subnetting permiten dividir y organizar redes."},
+{theory:"DNS traduce nombres de dominio a direcciones IP. DHCP asigna automáticamente parámetros de red como IP, máscara, gateway y, normalmente, servidores DNS.",why:"Estos servicios hacen que las redes sean prácticas para usuarios y administradores.",steps:["El cliente solicita configuración.","DHCP entrega parámetros.","El usuario usa un nombre de dominio.","DNS resuelve ese nombre."],common:["Pensar que DNS entrega la configuración IP.","Confundir DNS con DHCP.","No comprobar caché cuando se diagnostica un problema."],summary:"DHCP configura; DNS resuelve nombres."}
+],
+php:[
+{theory:"PHP es un lenguaje ejecutado en el servidor. El servidor procesa el código y normalmente envía al navegador HTML u otros datos. Las variables comienzan con $.",why:"Esto permite construir páginas dinámicas y APIs conectadas a datos.",steps:["Crea un archivo PHP.","Escribe código dentro de <?php.","Ejecuta el servidor.","Observa la respuesta en el navegador."],common:["Esperar que PHP se ejecute directamente como JavaScript en el navegador.","Mostrar secretos en el HTML.","No validar datos de usuario."],summary:"PHP ejecuta lógica del lado del servidor y puede generar respuestas web."},
+{theory:"Los formularios envían datos al servidor mediante GET o POST. PHP puede leer esos datos, validarlos y decidir qué hacer con ellos.",why:"Los formularios son una de las puertas principales entre usuario y backend.",steps:["Crea campos con name.","Define method y action.","Recibe los datos.","Valida antes de usarlos."],common:["Confiar en la validación del navegador.","Aceptar cualquier dato sin validar.","Mostrar directamente contenido enviado por usuarios."],summary:"Todo dato proveniente del usuario debe considerarse no confiable hasta validarlo."},
+{theory:"Las sesiones permiten mantener información asociada a un usuario entre peticiones. Son habituales para autenticación y estado temporal.",why:"HTTP es esencialmente sin estado; las sesiones ayudan a mantener contexto.",steps:["Inicia la sesión.","Guarda identificadores o datos mínimos.","Comprueba la sesión en páginas protegidas.","Cierra o invalida cuando corresponda."],common:["Guardar demasiada información en sesión.","No regenerar el identificador en momentos sensibles.","No proteger cookies adecuadamente."],summary:"Las sesiones permiten mantener identidad y estado entre solicitudes."},
+{theory:"Para trabajar con MySQL desde PHP se recomienda utilizar consultas preparadas y separar datos de la consulta SQL. La validación y el control de permisos son esenciales.",why:"La seguridad debe formar parte del diseño, no añadirse al final.",steps:["Conecta de forma segura.","Usa consultas preparadas.","Valida los datos.","Maneja errores sin revelar secretos."],common:["Concatenar variables en SQL.","Mostrar errores internos al usuario.","Usar una cuenta de BD con privilegios excesivos."],summary:"PHP y MySQL pueden formar un backend potente si se aplican prácticas seguras."}
+],
+full:[
+{theory:"Una aplicación Full-Stack tiene normalmente una interfaz cliente, un backend y una capa de persistencia. El navegador realiza solicitudes HTTP y el servidor responde con HTML, JSON u otros recursos.",why:"Entender las responsabilidades de cada parte evita mezclar lógica y facilita el mantenimiento.",steps:["Define la interfaz.","Define las operaciones del backend.","Diseña los datos.","Conecta las capas mediante HTTP."],common:["Poner secretos en JavaScript del navegador.","Hacer toda la lógica en el cliente.","No validar en el servidor."],summary:"Full-Stack significa comprender y conectar las diferentes capas de una aplicación."},
+{theory:"El frontend presenta información y recoge acciones del usuario. HTML aporta estructura, CSS diseño y JavaScript comportamiento.",why:"Una buena aplicación comienza con una interfaz clara antes de añadir complejidad del backend.",steps:["Diseña la estructura.","Aplica estilos responsive.","Añade interacción.","Conecta acciones con datos reales."],common:["Empezar por la base de datos sin definir el problema.","Crear interfaces difíciles de usar en móvil."],summary:"El frontend es la parte con la que el usuario interactúa directamente."},
+{theory:"El backend recibe solicitudes, valida datos, ejecuta reglas de negocio y devuelve respuestas. PHP puede cumplir este papel y comunicarse con MySQL.",why:"La lógica sensible y las reglas deben ejecutarse de forma controlada en el servidor.",steps:["Recibe la solicitud.","Valida entrada.","Ejecuta la lógica.","Consulta o modifica datos.","Devuelve una respuesta."],common:["Confiar en datos enviados por el cliente.","Mezclar credenciales con código público.","No manejar errores."],summary:"El backend coordina la lógica y protege operaciones sensibles."},
+{theory:"Una base de datos persistente permite conservar usuarios, productos, pedidos u otros datos. El modelo debe representar relaciones reales y evitar duplicación innecesaria.",why:"Un buen modelo de datos facilita consultas y reduce errores.",steps:["Define entidades.","Identifica relaciones.","Define claves.","Prueba con datos reales de ejemplo."],common:["Guardar listas completas en una sola columna sin necesidad.","No usar claves.","No definir restricciones."],summary:"El diseño de datos es una parte central de cualquier aplicación Full-Stack."}
+]
+};
+
+function expandedFor(courseId,index){
+  const arr=expandedContent[courseId]||[];
+  return arr[index % arr.length] || null;
+}
+
+const examples={
+excel:{theory:"Excel es una herramienta de hojas de cálculo para organizar, calcular y analizar datos. Empezaremos desde la interfaz y avanzaremos hasta dashboards y automatización.",code:`Producto    Cantidad    Precio
+Teclado     3           25
+Mouse       5           12
+
+Total = Cantidad × Precio`,exercise:`Producto | Cantidad | Precio | Total
+Teclado  | 3        | 25     | =B2*C2
+Mouse    | 5        | 12     | =B3*C3`},
+html:{theory:"HTML es el lenguaje que define la estructura de una página. Una etiqueta suele tener apertura y cierre, y los atributos aportan información adicional.",code:`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi web</title>
+</head>
+<body>
+  <h1>Hola, mundo</h1>
+  <p>Estoy aprendiendo HTML.</p>
+</body>
+</html>`,exercise:`<h1>Mi primera web</h1>
+<p>Estoy aprendiendo desarrollo web.</p>`},
+css:{theory:"CSS controla la presentación visual de HTML. Puedes separar estructura y diseño usando selectores, propiedades y valores.",code:`body {
+  font-family: system-ui;
+  background: #f4f6f8;
+}
+h1 {
+  font-size: 2rem;
+}`,exercise:`<style>
+.card {
+  padding: 20px;
+  border-radius: 14px;
+  background: #dbeafe;
+}
+</style>
+<div class="card">Mi tarjeta</div>`},
+js:{theory:"JavaScript permite agregar lógica e interacción. Puedes declarar variables, crear funciones y responder a eventos del usuario.",code:`const nombre = "Ana";
+function saludar(persona) {
+  return "Hola, " + persona;
+}
+console.log(saludar(nombre));`,exercise:`<button onclick="document.getElementById('r').textContent='¡Funciona!'">Pulsa aquí</button>
+<p id="r"></p>`},
+python:{theory:"Python usa una sintaxis clara y legible. Empieza con variables, condiciones, bucles y funciones antes de pasar a estructuras más complejas.",code:`nombre = "Ana"
+for i in range(3):
+    print("Hola", nombre, i)`,exercise:`nombre = "Tu nombre"
+print("Hola,", nombre)`},
+csharp:{theory:"C# es un lenguaje fuertemente tipado usado ampliamente con .NET. Sus fundamentos incluyen tipos, métodos y programación orientada a objetos.",code:`string nombre = "Ana";
+Console.WriteLine($"Hola, {nombre}!");`,exercise:`using System;
+class Program {
+  static void Main() {
+    Console.WriteLine("Mi primer programa");
+  }
+}`},
+sql:{theory:"SQL permite consultar y modificar datos en bases relacionales. SELECT es la base para recuperar información.",code:`SELECT nombre, precio
+FROM productos
+WHERE precio > 10
+ORDER BY precio DESC;`,exercise:`SELECT * FROM productos WHERE precio > 10;`},
+mysql:{theory:"MySQL es un sistema gestor de bases de datos relacionales. Aquí practicarás cómo crear estructuras, insertar datos y consultarlos.",code:`CREATE TABLE usuarios (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nombre VARCHAR(100) NOT NULL
+);`,exercise:`CREATE TABLE productos (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nombre VARCHAR(100) NOT NULL,
+  precio DECIMAL(10,2)
+);`},
+network:{theory:"Una red permite que dispositivos intercambien datos. TCP/IP organiza protocolos que hacen posible gran parte de Internet.",code:`Dispositivo → Switch → Router → Internet
+             LAN          Gateway`,exercise:`1. Identifica la IP de tu dispositivo.
+2. Identifica tu gateway.
+3. Explica para qué sirve DNS.`},
+php:{theory:"PHP se ejecuta principalmente en el servidor y puede generar HTML, procesar formularios y comunicarse con bases de datos.",code:`<?php
+$nombre = "Ana";
+echo "Hola, " . $nombre;
+?>`,exercise:`<?php
+$nombre = "Tu nombre";
+echo "Hola, " . $nombre;
+?>`},
+full:{theory:"Full-Stack integra frontend, backend y persistencia. El navegador presenta la interfaz; el servidor procesa reglas y la base guarda información.",code:`Navegador
+   ↓ HTTP
+PHP / API
+   ↓ SQL
+MySQL`,exercise:`Describe qué ocurre cuando un usuario
+envía un formulario de registro hasta
+que sus datos quedan guardados en MySQL.`}
+};
+function openLesson(i){
+ currentLesson=i;let l=currentCourse.lessons[i], ex=examples[currentCourse.id]||examples.html, rich=expandedFor(currentCourse.id,i);
+ const isCode=["html","css","js","python","csharp","sql","mysql","php"].includes(currentCourse.id);
+ const theory=rich?rich.theory:ex.theory, why=rich?rich.why:"Este tema es importante porque forma parte de las habilidades que necesitarás para avanzar al siguiente nivel.", steps=rich?rich.steps:["Lee el concepto.","Estudia el ejemplo.","Practica por tu cuenta.","Comprueba el resultado."], common=rich?rich.common:["No practicar después de leer.","Copiar la solución sin intentar resolverla.","No revisar los errores."], summary=rich?rich.summary:"Practica el concepto y comprueba que puedes explicarlo con tus propias palabras.";
+ document.getElementById("main").innerHTML=`<button class="back" onclick="openCourse('${currentCourse.id}')">← ${currentCourse.name}</button>
+ <section class="panel"><span class="badge">Clase ${i+1} de ${currentCourse.lessons.length}</span><h2 style="margin-top:9px">${l[0]}</h2><p class="small">${l[1]}</p>
+ <div class="tabs"><button class="tab active" onclick="tab('theory',this)">📖 Teoría</button><button class="tab" onclick="tab('practice',this)">💻 Practicar</button><button class="tab" onclick="tab('quiz',this)">🧠 Quiz</button></div>
+ <div id="theory" class="theory">
+   <h3>1. Explicación</h3><p>${theory}</p>
+   <h3>2. ¿Por qué es importante?</h3><p>${why}</p>
+   <h3>3. Cómo estudiarlo</h3><ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+   <h3>4. Ejemplo</h3><pre class="code">${escapeHtml(ex.code)}</pre>
+   <h3>5. Errores comunes</h3><ul>${common.map(x=>`<li>${x}</li>`).join("")}</ul>
+   <div class="notice">💡 <b>Idea clave:</b> ${summary}</div>
+   <h3 style="margin-top:18px">6. Comprueba que entendiste</h3>
+   <p>Antes de practicar, intenta explicar este tema sin mirar el ejemplo. Si no puedes, vuelve a leer la explicación y los pasos.</p>
+ </div>
+ <div id="practice" class="hide">${practiceHTML(ex,isCode)}</div>
+ <div id="quiz" class="hide quiz">${quizHTML(l)}</div></section>
+ <section class="panel"><button class="open" onclick="completeLesson()">✓ Marcar clase como completada</button></section>`;
+}
+function practiceHTML(ex,isCode){
+ if(currentCourse.id==="excel")return `<h3>🎯 Reto de Excel</h3><p>Practica el ejercicio en Excel o en una hoja de cálculo compatible. Escribe las fórmulas y comprueba el resultado.</p><pre class="code">${escapeHtml(ex.exercise)}</pre><div class="notice">📊 Excel se practica en una hoja de cálculo. Puedes usar Microsoft Excel, Excel para la web o una alternativa compatible y regresar aquí para continuar.</div>`;
+ if(isCode)return `<h3>🎯 Reto</h3><p>Modifica el código de abajo para cumplir el objetivo de esta clase. Después ejecútalo y revisa el resultado.</p><textarea class="editor" id="editor">${ex.exercise}</textarea><br><button class="run" onclick="runCode()">▶ Ejecutar</button> <button class="reset" onclick="resetCode()">Restablecer</button><div class="preview"><iframe id="preview" sandbox="allow-scripts"></iframe></div>`;
+ return `<h3>🎯 Reto práctico</h3><p>Resuelve el ejercicio en tu editor favorito y luego compara tu razonamiento con el ejemplo de la clase.</p><pre class="code">${escapeHtml(ex.exercise)}</pre><div class="notice">Esta materia requiere un entorno externo para ejecutar el código. Puedes practicar en tu PC y regresar aquí para marcar la clase.</div>`;
+}
+function runCode(){let code=document.getElementById("editor").value, f=document.getElementById("preview");f.srcdoc=code}
+function resetCode(){openLesson(currentLesson);setTimeout(()=>document.querySelector('.tab:nth-child(2)').click(),0)}
+function tab(id,btn){["theory","practice","quiz"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active")}
+function quizHTML(l){
+ const qs=[
+  ["¿Cuál es el objetivo principal de esta clase?","b",`Comprender el concepto y poder aplicarlo en un ejercicio.`],
+  ["¿Qué estrategia ayuda más a consolidar lo aprendido?","b",`Combinar teoría, práctica, errores y corrección.`],
+  ["¿Qué conviene hacer cuando un ejercicio no funciona?","b",`Leer el error, aislar el problema y probar una corrección.`],
+  ["¿Qué nivel de práctica demuestra mejor comprensión?","b",`Resolver un problema nuevo sin copiar la solución.`],
+  ["¿Qué debes hacer antes de avanzar a un tema dependiente?","b",`Comprobar que puedes explicar y aplicar los fundamentos.`],
+  ["¿Cuál es una mala práctica de aprendizaje?","a",`Memorizar respuestas sin entender por qué funcionan.`]
+ ];
+ return `<h3>🧠 Quiz de comprensión</h3><p>Responde las 6 preguntas. Al finalizar verás tu puntuación y una explicación.</p>${qs.map((q,i)=>`<div class="qblock" style="margin:15px 0"><p><b>${i+1}. ${q[0]}</b></p>
+ <label><input type="radio" name="q${i}" value="${i===5?'a':'a'}"> ${i===5?'Memorizar y copiar soluciones sin comprenderlas.':'Evitar practicar para terminar más rápido.'}</label>
+ <label><input type="radio" name="q${i}" value="b"> ${q[2]}</label>
+ <label><input type="radio" name="q${i}" value="c"> Saltar los fundamentos y empezar directamente por temas avanzados.</label></div>`).join("")}<button class="run" onclick="checkQuiz()">📝 Corregir quiz</button><div id="feedback" class="feedback"></div>`;
+}
+function checkQuiz(){
+ let score=0,total=6;
+ for(let i=0;i<total;i++){let v=document.querySelector(`input[name=q${i}]:checked`);if(v&&v.value==="b")score++}
+ let pct=Math.round(score/total*100),msg=pct>=80?"🎉 Excelente comprensión. Puedes continuar.":pct>=60?"👍 Buen trabajo. Repasa los puntos que fallaste antes de avanzar.":"🔄 Te recomiendo volver a la teoría y repetir la práctica antes de continuar.";
+ document.getElementById("feedback").innerHTML=`<div class="panel"><b>Resultado: ${score}/${total} (${pct}%)</b><p>${msg}</p><small class="small">La respuesta correcta en cada pregunta busca que comprendas el concepto y puedas aplicarlo, no solo memorizarlo.</small></div>`;
+}
+function completeLesson(){state[key(currentCourse,currentLesson)]=true;save();let next=currentLesson+1;if(next<currentCourse.lessons.length){if(confirm("Clase completada. ¿Quieres ir a la siguiente?"))openLesson(next);else openCourse(currentCourse.id)}else{alert("🎉 ¡Has completado este curso!");openCourse(currentCourse.id)}}
+function showProgress(){document.getElementById("backBtn").style.visibility="visible";let total=courses.reduce((a,c)=>a+c.lessons.length,0),doneN=Object.values(state).filter(Boolean).length;document.getElementById("main").innerHTML=`<section class="hero"><h1>📈 Tu progreso</h1><p>${doneN} de ${total} clases completadas.</p><div class="bar" style="background:#ffffff44"><span style="width:${Math.round(doneN/total*100)}%;background:white"></span></div></section><div class="grid">${courses.map(c=>`<article class="course"><div class="emoji">${c.icon}</div><h3>${c.name}</h3><div class="bar"><span style="width:${pct(c)}%"></span></div><b>${pct(c)}%</b><button class="open" onclick="openCourse('${c.id}')">Ver curso</button></article>`).join("")}</div><section class="panel" style="margin-top:14px"><button class="reset" onclick="if(confirm('¿Borrar todo el progreso?')){state={};save();showProgress()}">♻️ Reiniciar progreso</button></section>`}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function goBack(){if(currentLesson!==null)openCourse(currentCourse.id);else showHome()}
+showHome();
+</script>
+</body>
+</html>
